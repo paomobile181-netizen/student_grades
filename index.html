@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>โปรแกรมคำนวณเกรด</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Sarabun', sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    padding:40px 10px;
+  }
+  .container{
+    background:#fff;
+    padding:25px 30px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    max-width:460px;
+    width:100%;
+  }
+  h2{
+    text-align:center;
+    margin-bottom:20px;
+  }
+  label{
+    display:block;
+    margin-top:10px;
+  }
+  input{
+    width:100%;
+    padding:6px;
+    font-family:'Sarabun',sans-serif;
+    font-size:1rem;
+    margin-top:4px;
+    box-sizing:border-box;
+  }
+  .btn{
+    padding:8px 16px;
+    margin-top:15px;
+    border:none;
+    border-radius:6px;
+    font-family:'Sarabun',sans-serif;
+    font-weight:bold;
+    color:#fff;
+    cursor:pointer;
+  }
+  #calcBtn{background:#2ecc71;}
+  #clearBtn{background:#e74c3c;}
+  #result{
+    margin-top:18px;
+    font-size:1.2rem;
+    text-align:center;
+    font-weight:bold;
+  }
+  #sumScore{
+    margin-top:8px;
+    font-size:1.1rem;
+    text-align:center;
+  }
+  #message{
+    margin-top:6px;
+    text-align:center;
+    font-size:1.05rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>โปรแกรมคำนวณเกรด</h2>
+  
+  <label>คะแนนเก็บ (0-70)
+    <input type="number" id="cllc" min="0" max="70">
+  </label>
+  <label>สอบกลางภาค (0-15)
+    <input type="number" id="mid" min="0" max="15">
+  </label>
+  <label>สอบปลายภาค (0-15)
+    <input type="number" id="final" min="0" max="15">
+  </label>
+
+  <div>
+    <button id="calcBtn" class="btn">คำนวณ</button>
+    <button id="clearBtn" class="btn">ล้างข้อมูล</button>
+  </div>
+
+  <div id="result">เกรด : -</div>
+  <div id="sumScore">คะแนนรวม : -</div>
+  <div id="message"></div>
+</div>
+
+<script>
+function calcGrade(){
+  const cllc = parseInt(document.getElementById('cllc').value);
+  const mid = parseInt(document.getElementById('mid').value);
+  const fin = parseInt(document.getElementById('final').value);
+
+  const resultDiv = document.getElementById('result');
+  const sumDiv = document.getElementById('sumScore');
+  const msgDiv = document.getElementById('message');
+
+  if(isNaN(cllc)||isNaN(mid)||isNaN(fin)){
+    alert("กรุณากรอกตัวเลขให้ครบ");
+    return;
+  }
+  if(cllc<0||cllc>70||mid<0||mid>15||fin<0||fin>15){
+    alert("ป้อนตัวเลขตามที่ระบุไว้เท่านั้น!");
+    return;
+  }
+
+  const sum = cllc + mid + fin;
+  let grade = "";
+  let color = "#000";
+  let msg = "";
+
+  if(sum < 50){ grade="0"; color="red"; msg="ยังไม่ผ่านนะ"; }
+  else if(sum >=50 && sum<=54){ grade="1"; color="red"; msg="พยายามหน่อยน้า"; }
+  else if(sum >=55 && sum<=59){ grade="1.5"; color="#cc3300"; msg="พยายามอีก ฮึบๆ"; }
+  else if(sum >=60 && sum<=64){ grade="2"; color="orange"; msg="พอใช้"; }
+  else if(sum >=65 && sum<=69){ grade="2.5"; color="#006400"; msg="ดี"; }
+  else if(sum >=70 && sum<=74){ grade="3"; color="#006400"; msg="เก่งง"; }
+  else if(sum >=75 && sum<=79){ grade="3.5"; color="#00aa00"; msg="หู้ยย เก่งมากเลยยย"; }
+  else if(sum >=80){ grade="4"; color="green"; msg="เริ่ดเลยล่ะ"; }
+
+  resultDiv.textContent = "เกรด : " + grade;
+  resultDiv.style.color = color;
+  sumDiv.textContent = "คะแนนรวม : " + sum;
+  sumDiv.style.color = color;
+  msgDiv.textContent = msg;
+  msgDiv.style.color = color;
+}
+
+function clearForm(){
+  document.getElementById('cllc').value="";
+  document.getElementById('mid').value="";
+  document.getElementById('final').value="";
+  document.getElementById('result').textContent="เกรด : -";
+  document.getElementById('result').style.color="#000";
+  document.getElementById('sumScore').textContent="คะแนนรวม : -";
+  document.getElementById('sumScore').style.color="#000";
+  document.getElementById('message').textContent="";
+}
+
+document.getElementById('calcBtn').addEventListener('click', calcGrade);
+document.getElementById('clearBtn').addEventListener('click', clearForm);
+</script>
+</body>
+</html>
